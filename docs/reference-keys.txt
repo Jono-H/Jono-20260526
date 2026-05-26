@@ -1,0 +1,17 @@
+tracking-data-merge-files-together-for-analysis
+what-this-chapter-covers
+where-you-can-get-example-data-for-the-chapter
+load-packages
+define-object-names-for-chapter
+storing-reading-and-formatting-raw-tracking-data
+storing-raw-tracking-data
+reading-raw-tracking-data-into-r-rstudio
+example-data-summary-yelkouan-shearwaters-puffinus-yelkouan-croatia
+loading-example-data-yelkouan-shearwaters-puffinus-yelkouan
+load-example-data-first-exploring-the-data-on-your-machine
+load-example-data-second-prepare-the-files-for-loading-into-r
+load-example-data-third-load-the-files-into-a-single-data-frame-in-r
+produce-list-of-file-names-with-all-your-tracking-data
+merge-tracking-data-together-to-create-singe-file
+review-the-data-you-have-read-into-r
+save-the-merged-data

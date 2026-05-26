@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>1 Tracking data: Merge files together for analysis | Marine Megafauna Conservation Toolkit</title>
+  <meta name="description" content="1 Tracking data: Merge files together for analysis | Marine Megafauna Conservation Toolkit" />
+  <meta name="generator" content="bookdown 0.38 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="1 Tracking data: Merge files together for analysis | Marine Megafauna Conservation Toolkit" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="1 Tracking data: Merge files together for analysis | Marine Megafauna Conservation Toolkit" />
+  
+  
+  
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/vembedr-0.1.5/css/vembedr.css" rel="stylesheet" />
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Welcome</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#toolkit-overview"><i class="fa fa-check"></i>Toolkit overview</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-is-the-toolkit"><i class="fa fa-check"></i>What is the toolkit?</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#how-does-the-toolkit-work"><i class="fa fa-check"></i>How does the toolkit work?</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-content-does-the-toolkit-cover"><i class="fa fa-check"></i>What content does the toolkit cover?</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#who-made-the-toolkit"><i class="fa fa-check"></i>Who made the toolkit</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html"><i class="fa fa-check"></i><b>1</b> Tracking data: Merge files together for analysis</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#what-this-chapter-covers"><i class="fa fa-check"></i><b>1.1</b> What this chapter covers:</a></li>
+<li class="chapter" data-level="1.2" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#where-you-can-get-example-data-for-the-chapter"><i class="fa fa-check"></i><b>1.2</b> Where you can get example data for the chapter:</a></li>
+<li class="chapter" data-level="1.3" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#load-packages"><i class="fa fa-check"></i><b>1.3</b> Load packages</a></li>
+<li class="chapter" data-level="1.4" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#define-object-names-for-chapter"><i class="fa fa-check"></i><b>1.4</b> Define object names for chapter</a></li>
+<li class="chapter" data-level="1.5" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#storing-reading-and-formatting-raw-tracking-data"><i class="fa fa-check"></i><b>1.5</b> Storing, reading, and formatting raw tracking data</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#storing-raw-tracking-data"><i class="fa fa-check"></i><b>1.5.1</b> Storing raw tracking data</a></li>
+<li class="chapter" data-level="1.5.2" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#reading-raw-tracking-data-into-r-rstudio"><i class="fa fa-check"></i><b>1.5.2</b> Reading raw tracking data into R / Rstudio</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#example-data-summary-yelkouan-shearwaters-puffinus-yelkouan-croatia"><i class="fa fa-check"></i><b>1.6</b> Example data summary: Yelkouan Shearwaters (<em>Puffinus yelkouan</em>), Croatia</a></li>
+<li class="chapter" data-level="1.7" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#loading-example-data-yelkouan-shearwaters-puffinus-yelkouan"><i class="fa fa-check"></i><b>1.7</b> Loading example data: Yelkouan Shearwaters (<em>Puffinus yelkouan</em>)</a>
+<ul>
+<li class="chapter" data-level="1.7.1" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#load-example-data-first-exploring-the-data-on-your-machine"><i class="fa fa-check"></i><b>1.7.1</b> Load example data: First, exploring the data on your machine</a></li>
+<li class="chapter" data-level="1.7.2" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#load-example-data-second-prepare-the-files-for-loading-into-r"><i class="fa fa-check"></i><b>1.7.2</b> Load example data: Second, prepare the files for loading into R</a></li>
+<li class="chapter" data-level="1.7.3" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#load-example-data-third-load-the-files-into-a-single-data-frame-in-r"><i class="fa fa-check"></i><b>1.7.3</b> Load example data: Third, load the files into a single data frame in R</a>
+<ul>
+<li class="chapter" data-level="1.7.3.1" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#produce-list-of-file-names-with-all-your-tracking-data"><i class="fa fa-check"></i><b>1.7.3.1</b> Produce list of file names with all your tracking data</a></li>
+<li class="chapter" data-level="1.7.3.2" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#merge-tracking-data-together-to-create-singe-file"><i class="fa fa-check"></i><b>1.7.3.2</b> Merge tracking data together to create singe file</a></li>
+</ul></li>
+<li class="chapter" data-level="1.7.4" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#review-the-data-you-have-read-into-r"><i class="fa fa-check"></i><b>1.7.4</b> Review the data you have read into R</a></li>
+<li class="chapter" data-level="1.7.5" data-path="tracking-data-merge-files-together-for-analysis.html"><a href="tracking-data-merge-files-together-for-analysis.html#save-the-merged-data"><i class="fa fa-check"></i><b>1.7.5</b> Save the merged data</a></li>
+</ul></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Marine Megafauna Conservation Toolkit</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="tracking-data-merge-files-together-for-analysis" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">1</span> Tracking data: Merge files together for analysis<a href="tracking-data-merge-files-together-for-analysis.html#tracking-data-merge-files-together-for-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Analyses outlined in this chapter were performed in <strong>R version 4.3.3 (2024-02-29 ucrt)</strong><br />
+</p>
+<p>This chapter was last updated on <strong>2026-05-26</strong></p>
+<p><br></p>
+<!--- This is an HTML comment in RMarkdown. You can use these comments to make notes that won't get read when running the code -->
+<!--- If you don't understand what a RMarkdown document is. Stop here. Go learn. -->
+<!--- Equally. You must understand the difference between Markdown vs. RMarkdown -->
+<!--- Remember, outside of the R code chunks we are now coding in HTML syntax, not R syntax -->
+<div id="what-this-chapter-covers" class="section level2 hasAnchor" number="1.1">
+<h2><span class="header-section-number">1.1</span> What this chapter covers:<a href="tracking-data-merge-files-together-for-analysis.html#what-this-chapter-covers" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li><p>Read in raw tracking data into R (assuming data is in *.csv file format).</p></li>
+<li><p>Combine data into a single data frame.</p></li>
+<li><p>Save the single data frame as a *.csv file for further analyses</p></li>
+</ul>
+<p><br></p>
+</div>
+<div id="where-you-can-get-example-data-for-the-chapter" class="section level2 hasAnchor" number="1.2">
+<h2><span class="header-section-number">1.2</span> Where you can get example data for the chapter:<a href="tracking-data-merge-files-together-for-analysis.html#where-you-can-get-example-data-for-the-chapter" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>This tutorial uses example data from a project led by the BirdLife International partner in Croatia: BIOM</p>
+<ul>
+<li><p>The citation for this data is: <a href="https://datazone.birdlife.org/userfiles/images/Publications/Marine%20IBAs%20Croatia.pdf">Zec et al. 2023</a></p></li>
+<li><p>Example data is available upon request</p></li>
+</ul>
+<p><br></p>
+<!--- In the code chunk below, we specify include = F, so that we will run the chunk but not include the chunk in the final document. We set a global argument in the code chunk of echo = T, so that in later code chunks, the code will be displayed in the RMarkdown document -->
+</div>
+<div id="load-packages" class="section level2 hasAnchor" number="1.3">
+<h2><span class="header-section-number">1.3</span> Load packages<a href="tracking-data-merge-files-together-for-analysis.html#load-packages" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Load required R packages for use with codes in this chapter:</strong></p>
+<p>If the package(s) fails to load, you will need to install the relevant package(s).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-1" tabindex="-1"></a><span class="do">## ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-2" tabindex="-1"></a><span class="do">## Load libraries --------------------------------------------------------------</span></span>
+<span id="cb1-3"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-3" tabindex="-1"></a><span class="do">## ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-4"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-5" tabindex="-1"></a><span class="do">## sf package for spatial data analyses (i.e. vector files such as points, lines, polygons)</span></span>
+<span id="cb1-6"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-6" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-7"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-7" tabindex="-1"></a><span class="do">## Tidyverse for data manipulation</span></span>
+<span id="cb1-8"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-8" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-9"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-9" tabindex="-1"></a><span class="do">## ggplot2 for plotting opionts</span></span>
+<span id="cb1-10"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-10" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-11"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-11" tabindex="-1"></a><span class="do">## rnaturalearth package for geographic basemaps in R</span></span>
+<span id="cb1-12"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-12" tabindex="-1"></a><span class="fu">library</span>(rnaturalearth)</span>
+<span id="cb1-13"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-13" tabindex="-1"></a><span class="do">## leaflet package for interactive maps in R</span></span>
+<span id="cb1-14"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-14" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb1-15"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-15" tabindex="-1"></a><span class="do">## lubridate for date time</span></span>
+<span id="cb1-16"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-16" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb1-17"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-17" tabindex="-1"></a><span class="do">## track2kba for the analysis of important site identification</span></span>
+<span id="cb1-18"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-18" tabindex="-1"></a><span class="fu">library</span>(track2KBA)</span>
+<span id="cb1-19"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-19" tabindex="-1"></a><span class="do">## speed filter</span></span>
+<span id="cb1-20"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-20" tabindex="-1"></a><span class="fu">library</span>(trip)</span>
+<span id="cb1-21"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-21" tabindex="-1"></a><span class="do">## linear interpolation</span></span>
+<span id="cb1-22"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-22" tabindex="-1"></a><span class="fu">library</span>(adehabitatLT)</span>
+<span id="cb1-23"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-23" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb1-24"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-24" tabindex="-1"></a><span class="fu">library</span>(raster)</span>
+<span id="cb1-25"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-25" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb1-26"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-26" tabindex="-1"></a><span class="fu">library</span>(viridis)</span>
+<span id="cb1-27"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-27" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb1-28"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-28" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb1-29"><a href="tracking-data-merge-files-together-for-analysis.html#cb1-29" tabindex="-1"></a><span class="fu">library</span>(xlsx)</span></code></pre></div>
+<p><br></p>
+</div>
+<div id="define-object-names-for-chapter" class="section level2 hasAnchor" number="1.4">
+<h2><span class="header-section-number">1.4</span> Define object names for chapter<a href="tracking-data-merge-files-together-for-analysis.html#define-object-names-for-chapter" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Typically, if your data follows the same format as the examples in the chapter, then below should be the only thing(s) you need to change.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-1" tabindex="-1"></a><span class="do">## Define your species name (avoid spaces by using hashes instead. This can help with later coding steps)</span></span>
+<span id="cb2-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-2" tabindex="-1"></a>species.name <span class="ot">&lt;-</span> <span class="st">&quot;Puffinus-yelkouan&quot;</span></span>
+<span id="cb2-3"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-3" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-4" tabindex="-1"></a><span class="do">## Define your colony name</span></span>
+<span id="cb2-5"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-5" tabindex="-1"></a>colony.name <span class="ot">&lt;-</span> <span class="st">&quot;Z&quot;</span></span>
+<span id="cb2-6"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-7" tabindex="-1"></a><span class="do">## Set file path to where tracking data is stored</span></span>
+<span id="cb2-8"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-8" tabindex="-1"></a><span class="do">## If you are less familiar with R, it can be easier to specify the entire file path.</span></span>
+<span id="cb2-9"><a href="tracking-data-merge-files-together-for-analysis.html#cb2-9" tabindex="-1"></a>fpath.tracks <span class="ot">&lt;-</span> <span class="st">&quot;C:</span><span class="sc">\\</span><span class="st">Users</span><span class="sc">\\</span><span class="st">jonathan.handley</span><span class="sc">\\</span><span class="st">OneDrive - BirdLife International</span><span class="sc">\\</span><span class="st">JonoHandley_BirdLife</span><span class="sc">\\</span><span class="st">PROJECTS</span><span class="sc">\\</span><span class="st">Marine Toolkit</span><span class="sc">\\</span><span class="st">GitHub_MarineToolkit_JH3</span><span class="sc">\\</span><span class="st">MarMeCo-Toolkit-R-Beta-JH3</span><span class="sc">\\</span><span class="st">data-testing</span><span class="sc">\\</span><span class="st">tracking-data</span><span class="sc">\\</span><span class="st">Puffinus-yelkouan-raw-csv-tracking</span><span class="sc">\\</span><span class="st">Z&quot;</span></span></code></pre></div>
+<blockquote>
+<p>Pro Tip: navigate to the folder where your tracking data is stored. Copy the file path from within the file explorer. Then type the <code>readClipboard()</code> function in R to print the file path. Copy and paste the file path into the code above.</p>
+</blockquote>
+<p><br></p>
+</div>
+<div id="storing-reading-and-formatting-raw-tracking-data" class="section level2 hasAnchor" number="1.5">
+<h2><span class="header-section-number">1.5</span> Storing, reading, and formatting raw tracking data<a href="tracking-data-merge-files-together-for-analysis.html#storing-reading-and-formatting-raw-tracking-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><br></p>
+<div id="storing-raw-tracking-data" class="section level3 hasAnchor" number="1.5.1">
+<h3><span class="header-section-number">1.5.1</span> Storing raw tracking data<a href="tracking-data-merge-files-together-for-analysis.html#storing-raw-tracking-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The type of animal tracking device you use will dictate what format your raw tracking data is stored in.</p>
+<p>Typically, raw outputs from animal tracking devices have been stored as *.csv files.</p>
+<p>Good file management is critical when working with large tracking datasets.</p>
+<p><br></p>
+</div>
+<div id="reading-raw-tracking-data-into-r-rstudio" class="section level3 hasAnchor" number="1.5.2">
+<h3><span class="header-section-number">1.5.2</span> Reading raw tracking data into R / Rstudio<a href="tracking-data-merge-files-together-for-analysis.html#reading-raw-tracking-data-into-r-rstudio" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Depending on your file structure, type of raw data, and size of your overall data, we recommend reading data into R in a way that produces a single data file for all your data required for a specific analysis.</p>
+<p><br></p>
+<blockquote>
+<p>Reading all your data in at once is greatly facilitated when each data file is stored in a stardised format.</p>
+</blockquote>
+<p><br></p>
+</div>
+</div>
+<div id="example-data-summary-yelkouan-shearwaters-puffinus-yelkouan-croatia" class="section level2 hasAnchor" number="1.6">
+<h2><span class="header-section-number">1.6</span> Example data summary: Yelkouan Shearwaters (<em>Puffinus yelkouan</em>), Croatia<a href="tracking-data-merge-files-together-for-analysis.html#example-data-summary-yelkouan-shearwaters-puffinus-yelkouan-croatia" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Summary of the example dataset used in this tutorial:</p>
+<ul>
+<li><p>Species tracked: Yelkouan Shearwater (<em>Puffinus yelkouan</em>)</p></li>
+<li><p>Colony tracked from: Zaklopatica (Z), Croatia</p></li>
+</ul>
+<!--- We originally considered all the data from Life Artina project 
+(Yelkouan Shearwater tracking project in Croatia)
+- (sub)Colonies tracked from: Zaklopatica (Z), Veli Maslovnjak (VM) 
+We are now focusing on just one colony so the format better aligns with
+the Seabird Tracking Database -->
+<ul>
+<li><p>Site / source population birds tracked from: Lastovo SPA, Croatia</p></li>
+<li><p>Life-cycle stage when birds were tracked: chick-rearing</p></li>
+<li><p>Years birds were tracked over: 2019, 2020</p></li>
+<li><p>Devices birds were tracked with: GPS</p></li>
+<li><p>Device model type: PathTrack nanoFix GPS/UHF transmitters (≤ 5.5 g)</p></li>
+</ul>
+<p><br></p>
+</div>
+<div id="loading-example-data-yelkouan-shearwaters-puffinus-yelkouan" class="section level2 hasAnchor" number="1.7">
+<h2><span class="header-section-number">1.7</span> Loading example data: Yelkouan Shearwaters (<em>Puffinus yelkouan</em>)<a href="tracking-data-merge-files-together-for-analysis.html#loading-example-data-yelkouan-shearwaters-puffinus-yelkouan" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="load-example-data-first-exploring-the-data-on-your-machine" class="section level3 hasAnchor" number="1.7.1">
+<h3><span class="header-section-number">1.7.1</span> Load example data: First, exploring the data on your machine<a href="tracking-data-merge-files-together-for-analysis.html#load-example-data-first-exploring-the-data-on-your-machine" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb3-1" tabindex="-1"></a><span class="do">## Check where your current working directory is set up to go to:</span></span>
+<span id="cb3-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb3-2" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div>
+<pre><code>## [1] &quot;C:/Users/jonathan.handley/OneDrive - BirdLife International/JonoHandley_BirdLife/PROJECTS/20260612-Jono-Handover-Documents/Jono-20260526&quot;</code></pre>
+<p>In the examples below, you can see different levels at which we have explored what is inside each folder.</p>
+<p>You will note:</p>
+<ul>
+<li><p>A top level folder called <strong>Puffinus-yelkouan-raw-csv-tracking</strong></p></li>
+<li><p>Within this folder, different colonies worth of tracking data: Zaklopatica (Z), Veli Maslovnjak (VM).</p></li>
+<li><p>Within each colony folder of tracking data, uniquely named <strong>.csv</strong> files relating to each unique deployment on a bird.</p></li>
+</ul>
+<p><br></p>
+<blockquote>
+<p>This format of broadly storing data by Species -&gt; Colony is aligned with the format used for inputting data into the Seabird Tracking Database.</p>
+</blockquote>
+<blockquote>
+<p><em>We recognise that more granular (finer) levels of data storage may be chosen.</em></p>
+</blockquote>
+<pre><code>##  [1] &quot;_book&quot;                                        
+##  [2] &quot;_main.Rmd&quot;                                    
+##  [3] &quot;05-06-TrackingData-FormatAndMergeCSVfiles.Rmd&quot;
+##  [4] &quot;AllZoteroReferences.bib&quot;                      
+##  [5] &quot;data-testing&quot;                                 
+##  [6] &quot;index.Rmd&quot;                                    
+##  [7] &quot;Jono-20260526.Rproj&quot;                          
+##  [8] &quot;libs&quot;                                         
+##  [9] &quot;LICENSE&quot;                                      
+## [10] &quot;photos-for-book&quot;                              
+## [11] &quot;README.md&quot;</code></pre>
+<pre><code>## character(0)</code></pre>
+<pre><code>## character(0)</code></pre>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb8-1" tabindex="-1"></a><span class="fu">dir</span>(<span class="st">&quot;./data-testing/tracking-data/Puffinus-yelkouan-raw-csv-tracking/Z&quot;</span>)</span></code></pre></div>
+<pre><code>## character(0)</code></pre>
+<p><br></p>
+</div>
+<div id="load-example-data-second-prepare-the-files-for-loading-into-r" class="section level3 hasAnchor" number="1.7.2">
+<h3><span class="header-section-number">1.7.2</span> Load example data: Second, prepare the files for loading into R<a href="tracking-data-merge-files-together-for-analysis.html#load-example-data-second-prepare-the-files-for-loading-into-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Preparing animal tracking data for merging into a single data frame may require some initial cleaning of the raw tracking data outputs. You will need to consider:</p>
+<ul>
+<li><p>Do all the devices I have collected data with have a common file format? (e.g. are the column names consistent across all devices?)</p></li>
+<li><p>Do all the devices I have collected data with have a common file type? (e.g. are the output files *.csv files, or are they custom to the device manufacturer?)</p></li>
+<li><p>A number of other factors may need to be considered.</p></li>
+</ul>
+<p>If the raw outputs from tracking devices vary across deployments, you may need to first standardise data from each deployment into a common format for subsequent merging.</p>
+<p>For example: If you deployed GPS device TYPE A in season 1 and the output was a csv file with 8 columns, and you then deployed GPS device TYPE B in season 2 and the output was a custom file type with 10 columns, you would need to standardise the data separately for each GPS device type and season combination, before being able to merge all the data into a single data frame.</p>
+<p><br></p>
+</div>
+<div id="load-example-data-third-load-the-files-into-a-single-data-frame-in-r" class="section level3 hasAnchor" number="1.7.3">
+<h3><span class="header-section-number">1.7.3</span> Load example data: Third, load the files into a single data frame in R<a href="tracking-data-merge-files-together-for-analysis.html#load-example-data-third-load-the-files-into-a-single-data-frame-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Here, we assume users have prepared their data into standardised *.csv files across each deployment, where each file has the same number of columns and matching column names.</p>
+<blockquote>
+<p>The number of columns and column names can be unique to your data. The key thing is that all column names, and the associated variables represented by each column, are matching.</p>
+</blockquote>
+<p>Notes on the example data:</p>
+<ul>
+<li>In the case of the example data for Yelkouan Shearwaters, the original output from the PathTrack nanoFix GPS/UHF transmitters (GPS devices) was a custom .pos file. These .pos files were prepared for analysis in a separate R script.</li>
+</ul>
+<p><br></p>
+<div id="produce-list-of-file-names-with-all-your-tracking-data" class="section level4 hasAnchor" number="1.7.3.1">
+<h4><span class="header-section-number">1.7.3.1</span> Produce list of file names with all your tracking data<a href="tracking-data-merge-files-together-for-analysis.html#produce-list-of-file-names-with-all-your-tracking-data" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Produce a list of file names with all your tracking data</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb10-1" tabindex="-1"></a><span class="do">## specifying the files: folder directly</span></span>
+<span id="cb10-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb10-2" tabindex="-1"></a>track.list <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="at">path =</span> fpath.tracks,</span>
+<span id="cb10-3"><a href="tracking-data-merge-files-together-for-analysis.html#cb10-3" tabindex="-1"></a>                         <span class="do">## Set recursive = TRUE to search through sub-folders if required.</span></span>
+<span id="cb10-4"><a href="tracking-data-merge-files-together-for-analysis.html#cb10-4" tabindex="-1"></a>                         <span class="at">recursive =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-5"><a href="tracking-data-merge-files-together-for-analysis.html#cb10-5" tabindex="-1"></a>                         <span class="at">pattern =</span> <span class="st">&quot;.csv&quot;</span>,</span>
+<span id="cb10-6"><a href="tracking-data-merge-files-together-for-analysis.html#cb10-6" tabindex="-1"></a>                         <span class="at">full.names =</span> T)</span></code></pre></div>
+<p>Check how long the list of names is names that was read in using the <code>list.files()</code> function.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb11-1" tabindex="-1"></a><span class="do">## Check how many deployments you are expecting to bind together. </span></span>
+<span id="cb11-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb11-2" tabindex="-1"></a><span class="do">## This code effectively says, how long is the list </span></span>
+<span id="cb11-3"><a href="tracking-data-merge-files-together-for-analysis.html#cb11-3" tabindex="-1"></a><span class="do">## of names that were read in using the list.files function.</span></span>
+<span id="cb11-4"><a href="tracking-data-merge-files-together-for-analysis.html#cb11-4" tabindex="-1"></a><span class="fu">length</span>(track.list)</span></code></pre></div>
+<pre><code>## [1] 34</code></pre>
+<p>If the number is too small or too large, and you expect more or less deployments to be considered, it may be the case that:</p>
+<ul>
+<li><p>there are additional *.csv files in your deployment folders that should not be there (i.e. too many deployments being considered / number too large)</p></li>
+<li><p>there are fewer deployments being considered than should be. (i.e. supposed *.csv files indicative of deployments are likely not being read correctly)</p></li>
+</ul>
+<p>Ultimately, if the number of deployments you think you have in total is not equivalent to this review, then check what the issue might be as per options considered above.</p>
+<p>Next, create a blank data frame to which you can bind on the tracking data from each unique deployment. Effectively, you can consider this step as preparing for sticking all your data together to make one big table (a data frame in R) with all of the data.</p>
+</div>
+<div id="merge-tracking-data-together-to-create-singe-file" class="section level4 hasAnchor" number="1.7.3.2">
+<h4><span class="header-section-number">1.7.3.2</span> Merge tracking data together to create singe file<a href="tracking-data-merge-files-together-for-analysis.html#merge-tracking-data-together-to-create-singe-file" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb13-1" tabindex="-1"></a><span class="do">## specify a blank dataframe</span></span>
+<span id="cb13-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb13-2" tabindex="-1"></a>track.df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span></code></pre></div>
+<p>Finally, use a for loop to read in each file from each unique deployment, and then bind them all together.</p>
+<blockquote>
+<p>Unsure how a for loop works? See numerous resources online.</p>
+</blockquote>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-1" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(track.list)){</span>
+<span id="cb14-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-2" tabindex="-1"></a>  <span class="do">## read in a unique file</span></span>
+<span id="cb14-3"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-3" tabindex="-1"></a>  temp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(track.list[i])</span>
+<span id="cb14-4"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-4" tabindex="-1"></a>  <span class="do">## bind the unique file onto the data frame template</span></span>
+<span id="cb14-5"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-5" tabindex="-1"></a>  track.df <span class="ot">&lt;-</span> <span class="fu">rbind</span>(track.df,temp)</span>
+<span id="cb14-6"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-6" tabindex="-1"></a>  <span class="do">## print some text to show progress of the loop and binding process</span></span>
+<span id="cb14-7"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-7" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">&quot;Deployment &quot;</span>, i, <span class="st">&quot; of &quot;</span>, <span class="fu">length</span>(track.list), <span class="st">&quot;being bound to the data frame.&quot;</span>))</span>
+<span id="cb14-8"><a href="tracking-data-merge-files-together-for-analysis.html#cb14-8" tabindex="-1"></a>}</span></code></pre></div>
+<pre><code>## [1] &quot;Deployment  1  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  2  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  3  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  4  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  5  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  6  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  7  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  8  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  9  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  10  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  11  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  12  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  13  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  14  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  15  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  16  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  17  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  18  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  19  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  20  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  21  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  22  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  23  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  24  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  25  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  26  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  27  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  28  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  29  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  30  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  31  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  32  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  33  of  34 being bound to the data frame.&quot;
+## [1] &quot;Deployment  34  of  34 being bound to the data frame.&quot;</code></pre>
+<p><br></p>
+</div>
+</div>
+<div id="review-the-data-you-have-read-into-r" class="section level3 hasAnchor" number="1.7.4">
+<h3><span class="header-section-number">1.7.4</span> Review the data you have read into R<a href="tracking-data-merge-files-together-for-analysis.html#review-the-data-you-have-read-into-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Here you are doing some quick inspections to see if anything unexpected may have happened when reading your data into R.</p>
+<blockquote>
+<p>If you are unsure, or want to learn more about the different way data can be structured in R, consider doing an online R course which teaches the beginnger concepts of R. Also, see the latest “R for Data Science” book by Hadley Wickham and colleagues.</p>
+</blockquote>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb16-1" tabindex="-1"></a><span class="do">## Print the column names and first two rows of data - does everything look as it should?</span></span>
+<span id="cb16-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb16-2" tabindex="-1"></a><span class="fu">head</span>(track.df,<span class="dv">2</span>)</span></code></pre></div>
+<pre><code>##   day month year hour minute second satellites latitude longitude altitude
+## 1  24     5   19    0     49      9          5 42.81153  16.88553    -1.50
+## 2  24     5   19    1      9      3          5 42.81203  16.88691     5.25
+##   time_offset    accuracy voltage colony_code         bird_id
+## 1       2.910 4.70376e-07    4.12           Z 19_Tag17600_Z-9
+## 2       2.795 9.25368e-07    4.08           Z 19_Tag17600_Z-9
+##                  dttm deploy_year
+## 1 2019-05-24 00:49:09        2019
+## 2 2019-05-24 01:09:03        2019</code></pre>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb18-1" tabindex="-1"></a><span class="do">## Print the LAST two rows of data - does everything look as it should?</span></span>
+<span id="cb18-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb18-2" tabindex="-1"></a><span class="fu">tail</span>(track.df,<span class="dv">2</span>)</span></code></pre></div>
+<pre><code>##       day month year hour minute second satellites latitude longitude altitude
+## 11353  30     5   20   16     33      5          6 43.19765  16.35486    61.25
+## 11354  30     5   20   19     51     59          6 42.81753  16.76663    86.75
+##       time_offset     accuracy voltage colony_code
+## 11353      -23.16 5.226000e-06    3.98           Z
+## 11354      -23.31 2.183421e-06    4.02           Z
+##                             bird_id                dttm deploy_year
+## 11353 20_Tag41108_Z-95 (2nd Parent) 2020-05-30 16:33:05        2020
+## 11354 20_Tag41108_Z-95 (2nd Parent) 2020-05-30 19:51:59        2020</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb20-1" tabindex="-1"></a><span class="do">## Now check the structure of each column of data</span></span>
+<span id="cb20-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb20-2" tabindex="-1"></a><span class="fu">str</span>(track.df,<span class="dv">2</span>)</span></code></pre></div>
+<pre><code>## &#39;data.frame&#39;:    11354 obs. of  17 variables:
+##  $ day        : int  24 24 24 24 24 24 24 24 24 24 ...
+##  $ month      : int  5 5 5 5 5 5 5 5 5 5 ...
+##  $ year       : int  19 19 19 19 19 19 19 19 19 19 ...
+##  $ hour       : int  0 1 1 1 2 2 2 3 3 6 ...
+##  $ minute     : int  49 9 29 49 9 29 49 9 29 47 ...
+##  $ second     : int  9 3 3 9 5 6 9 5 5 38 ...
+##  $ satellites : int  5 5 5 4 6 7 4 6 5 6 ...
+##  $ latitude   : num  42.8 42.8 42.8 42.8 42.8 ...
+##  $ longitude  : num  16.9 16.9 16.9 16.9 16.9 ...
+##  $ altitude   : num  -1.5 5.25 143.5 143 98 ...
+##  $ time_offset: num  2.91 2.79 2.79 2.91 2.93 ...
+##  $ accuracy   : num  4.70e-07 9.25e-07 3.52e-07 7.13e-07 4.87e-06 ...
+##  $ voltage    : num  4.12 4.08 4.08 4.1 4.12 4.1 4.12 4.12 4.12 4.1 ...
+##  $ colony_code: chr  &quot;Z&quot; &quot;Z&quot; &quot;Z&quot; &quot;Z&quot; ...
+##  $ bird_id    : chr  &quot;19_Tag17600_Z-9&quot; &quot;19_Tag17600_Z-9&quot; &quot;19_Tag17600_Z-9&quot; &quot;19_Tag17600_Z-9&quot; ...
+##  $ dttm       : chr  &quot;2019-05-24 00:49:09&quot; &quot;2019-05-24 01:09:03&quot; &quot;2019-05-24 01:29:03&quot; &quot;2019-05-24 01:49:09&quot; ...
+##  $ deploy_year: int  2019 2019 2019 2019 2019 2019 2019 2019 2019 2019 ...</code></pre>
+</div>
+<div id="save-the-merged-data" class="section level3 hasAnchor" number="1.7.5">
+<h3><span class="header-section-number">1.7.5</span> Save the merged data<a href="tracking-data-merge-files-together-for-analysis.html#save-the-merged-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="tracking-data-merge-files-together-for-analysis.html#cb22-1" tabindex="-1"></a><span class="do">## Save the output file</span></span>
+<span id="cb22-2"><a href="tracking-data-merge-files-together-for-analysis.html#cb22-2" tabindex="-1"></a><span class="fu">write.csv</span>(track.df,</span>
+<span id="cb22-3"><a href="tracking-data-merge-files-together-for-analysis.html#cb22-3" tabindex="-1"></a>          <span class="fu">paste0</span>(<span class="st">&quot;./data-testing/tracking-data/&quot;</span>,</span>
+<span id="cb22-4"><a href="tracking-data-merge-files-together-for-analysis.html#cb22-4" tabindex="-1"></a>                 species.name,</span>
+<span id="cb22-5"><a href="tracking-data-merge-files-together-for-analysis.html#cb22-5" tabindex="-1"></a>                 <span class="st">&quot;-&quot;</span>,colony.name,<span class="st">&quot;-tracking-raw-merged.csv&quot;</span>),</span>
+<span id="cb22-6"><a href="tracking-data-merge-files-together-for-analysis.html#cb22-6" tabindex="-1"></a>          <span class="at">row.names =</span> F)</span></code></pre></div>
+
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div class="csl-entry">
+BirdLife International. 2010. <em>Marine <span>Important Bird Areas</span> Toolkit: Standardised Techniques for Identifying Priority Sites for the Conservation of Seabirds at Sea. <span>Version</span> 1.2.</em> <span>Cambridge, UK</span>: <span>BirdLife International</span>.
+</div>
+</div>
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": null,
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "section"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+--- 
+title: "Marine Megafauna Conservation Toolkit"
+#subtitle: "First edition"
+#author: "BirdLife International Partnership"
+#date: "This version of the toolkit was last built on `r format(Sys.time(), '%B %d, %Y')`"
+site: bookdown::bookdown_site
+documentclass: book
+output:
+  bookdown::gitbook:
+   toc_depth: 4
+   config:
+     toc:
+       collapse: section
+bibliography: AllZoteroReferences.bib
+editor_options: 
+  chunk_output_type: console
+---
+
+# Welcome {-} 
+
+<!-- 
+---
+title: "Marine Megafauna Conservation Toolkit: Seabirds Edition"
+#author: "BirdLife International Partnership"
+site: bookdown::bookdown_site
+documentclass: book
+bibliography: AllZoteroReferences.bib
+suppress-bibliography: FALSE
+output:
+  bookdown::gitbook: default
+      config:
+        toc:
+          collapse: section
+  #toc_depth: 1
+  #toc_float: true
+  #bookdown::pdf_book: default
+---
+-->
+
+<!-- REEEEEEEAAAAAD / SEEEEEEE: https://bookdown.org/yihui/bookdown/html.html#gitbook-style for YAML heading options -->
+
+
+<!-- This is an HTML comment - it will not display when you build the book -->
+<!-- Remember, inside this RMarkdown document, text that is not written in code chunks is written in html language -->
+<!-- If you need PDF output, uncomment bookdown::pdf_book above in YAML. You will need a LaTeX installation, e.g., https://yihui.name/tinytex/ -->
+
+<!-- Depending on the default setting in the YAML header of RMarkdown doc,
+you can remove numbering from headers by adding {-} at the end of a header-->
+
+
+![](photos-for-book/Front-Cover/MarMeCo-FrontCover-2.png)
+<!-- Adding <br> will give a single line break -->
+
+<br>
+
+## Toolkit overview {-}
+
+**Watch the video below to learn more about the Marine Megafauna Conservation Toolkit**
+
+```{r 0-1-1, include=F}
+library(knitr)
+library(vembedr)
+```
+
+```{r 0-1-2, echo = F, fig.align = "center"}
+embed_vimeo("913356134")
+```
+
+<br>
+
+## What is the toolkit? {-}
+
+The Marine Megafauna Conservation Toolkit is an open-access online toolkit which facilitates the identification of important sites for marine megafauna and pathways to advocate for their conservation.
+
+Essentially, the toolkit is like an interactive textbook with key lessons and training material within it.
+
+<br>
+
+## How does the toolkit work? {-}
+
+Click on the sections outlined in the table of contents on the left panel to navigate through the different material.
+
+<br>
+
+## What content does the toolkit cover? {-}
+
+Through three main components, the toolkit: 
+
+1.    helps users identify critical sites for species, including supporting users to turn complex animal tracking data into outputs useful for decision-makers. (*The toolkit helps you analyse data with R software to create key outputs*) 
+
+2.    helps users in identifying effective conservation interventions through case studies curated by the global Conservation Evidence Team. (*The toolkit helps you understand what solutions are known to help with species conservation*)
+
+3.    helps users understand which mechanisms can support decision-makers to act,  by guiding users through the policy and advocacy opportunities for site-based conservation. (*The toolkit helps you understand how decision-makers can use your data*)
+
+<br>
+
+## Who made the toolkit {-}
+
+**First edition**, produced on `r format(Sys.time(), '%B %d, %Y')`
+
+This toolkit was produced by the [BirdLife International Marine Programme](https://www.birdlife.org/marine/) of [BirdLife International](https://www.birdlife.org/), with support from:
+
+-   British Trust for Ornithology
+
+-   Royal Society for the Protection of Birds
+
+-   Cambridge University Conservation Evidence
+
+-   Key Biodiversity Area Secretariat
+
+-   Conservation International
+
+The toolkit builds upon the Marine IBA Toolkit (@birdlifeinternationalMarineImportantBird2010). 
+
+Key organisations who supported the development of the current toolkit include:
+
+-   Association BIOM, Croatia
+
+-   BirdLife Malta, Malta
+
+-   Hellenic Ornithological Society, Greece
+
+-   BirdLife South Africa, South Africa
+
+-   Bombay Natural History Society, India
+
+Previous supporting organisations include:
+
+-   Portuguese Society for the Study of Birds (SPEA)
+
+-   SEO/BirdLife
+
+-   Ligue pour la Protection des Oiseaux (LPO)
+
+The development of this toolkit was made possible by Cambridge Conservation Initiative Collaborative Fund, with key support from:
+
+-   Arcadia - a charitable fund of Lisbet Rausing and Peter Baldwin, 
+
+-   A.G. Leventis Foundation 
+
+Additional support to project partners was provided by:
+
+-   Life Artina
+
+-   Life Pan Puffinus
+
+![](photos-for-book/Front-Cover/MarMeCo-FrontCover-Credits.png)
